@@ -1,20 +1,31 @@
-// Controller function
-const getPostById = async (req, res) => {
-  try {
-    const postId = req.params.postId;
+const posts = [
+  { id: "1", title: "Post 1" },
+  { id: "2", title: "Post 2" }
+];
 
-    res.status(200).json({
-      message: "Fetching data for post with ID: " + postId
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: "Server Error",
-      error: error.message
-    });
-  }
+const getAllPosts = (req, res) => {
+  res.status(200).json({
+    success: true,
+    data: {
+      posts: posts
+    }
+  });
 };
 
-// ✅ IMPORTANT EXPORT
+const getPostById = (req, res) => {
+  const { id } = req.params;
+
+  const post = posts.find(p => p.id === id);
+
+  res.status(200).json({
+    success: true,
+    data: {
+      post: post || null
+    }
+  });
+};
+
 module.exports = {
+  getAllPosts,
   getPostById
 };

@@ -1,10 +1,13 @@
 const express = require("express");
 const router = express.Router();
 
-// ✅ correct import
-const postController = require("../controllers/posts.controller");
+const {
+  getAllPosts,
+  getPostById
+} = require("../controllers/posts.controller");
 
-// ✅ route
-router.get("/:postId", postController.getPostById);
+// ✅ IMPORTANT
+router.get("/", getAllPosts);
+router.get("/:id", getPostById);
 
 module.exports = router;

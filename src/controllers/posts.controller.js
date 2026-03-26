@@ -1,22 +1,20 @@
-// src/controllers/posts.controller.js
+// Controller function
+const getPostById = async (req, res) => {
+  try {
+    const postId = req.params.postId;
 
-// This function will be our handler for "GET /api/v1/posts"
-const getAllPosts = (req, res) => {
-// For now, the "business logic" is simple.
-// In the future, this is where we would call a service to get data from a database.
-const posts = [
-  { id: 1, title: 'Controller Post 1' },
-  { id: 2, title: 'Controller Post 2' }
-];
-
-// The controller's job is to send the final response.
-res.status(200).json({
-  message: 'Posts fetched successfully',
-  data: posts
-});
+    res.status(200).json({
+      message: "Fetching data for post with ID: " + postId
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Server Error",
+      error: error.message
+    });
+  }
 };
 
-// We export the function in an object so we can easily add more functions later.
+// ✅ IMPORTANT EXPORT
 module.exports = {
-getAllPosts,
-}
+  getPostById
+};

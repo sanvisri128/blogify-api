@@ -1,12 +1,16 @@
-const express = require("express");
+const express = require('express');
 const app = express();
 
-const postsRoutes = require("./routes/posts.routes");
+const apiRouter = require('./src/routes');
+const errorHandler = require('./src/middleware/error.middleware');
 
 app.use(express.json());
 
-// ✅ THIS LINE MUST EXIST
-app.use("/api/v1/posts", postsRoutes);
+// Routes
+app.use('/api/v1', apiRouter);
+
+// Error Middleware (always last)
+app.use(errorHandler);
 
 const PORT = 3000;
 app.listen(PORT, () => {

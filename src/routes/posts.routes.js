@@ -1,13 +1,12 @@
-const express = require("express");
+import express from "express";
+import * as postController from "../controllers/posts.controller.js";
+
 const router = express.Router();
 
-const {
-  getAllPosts,
-  getPostById
-} = require("../controllers/posts.controller");
+router.post("/", postController.createPost);
+router.get("/", postController.getAllPosts);
+router.get("/:id", postController.getPostById);
+router.patch("/:id", postController.updatePost);
+router.delete("/:id", postController.deletePost);
 
-// ✅ IMPORTANT
-router.get("/", getAllPosts);
-router.get("/:id", getPostById);
-
-module.exports = router;
+export default router; // 🔥 MUST

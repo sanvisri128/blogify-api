@@ -1,9 +1,8 @@
-// src/routes/index.js
-const express = require('express');
+import express from "express";
+import postRoutes from "./posts.routes.js";
+
 const router = express.Router();
 
-const postsRoutes = require('./posts.routes');
+router.use("/posts", postRoutes);
 
-router.use('/posts', postsRoutes);
-
-module.exports = router;
+export default router;

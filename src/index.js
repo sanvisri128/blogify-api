@@ -1,18 +1,24 @@
-const express = require('express');
+import express from "express";
+import dotenv from "dotenv";
+import { connectDB } from "./config/db.js";
+import routes from "./routes/index.js";
+
+dotenv.config();
+
 const app = express();
 
-const apiRouter = require('./src/routes');
-const errorHandler = require('./src/middleware/error.middleware');
-
+// Middleware
 app.use(express.json());
 
+// DB connection
+connectDB();
+
 // Routes
-app.use('/api/v1', apiRouter);
+app.use("/api/v1", routes);
 
-// Error Middleware (always last)
-app.use(errorHandler);
-
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+// Test route (optional)
+app.get("/", (req, res) => {
+  res.send("API is running...");
 });
+
+export default app;
